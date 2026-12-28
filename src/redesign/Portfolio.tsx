@@ -308,7 +308,8 @@ export const Portfolio: React.FC = () => {
       </header>
 
       <main>
-        <section className="max-w-5xl mx-auto px-5 pt-14 pb-16 sm:pt-24">
+        <section className="bg-gradient-to-l from-pink-200 via-pink-50 to-white">
+          <div className="max-w-5xl mx-auto px-5 pt-14 pb-16 sm:pt-24">
           <Reveal className="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-base font-semibold text-pink-700">풀스택 개발자 · AI 에이전트</p>
@@ -330,7 +331,7 @@ export const Portfolio: React.FC = () => {
                 </a>
               </div>
             </div>
-            <img src={profileImg} alt="홍민하 프로필 사진" className="aspect-[3/4] w-32 sm:w-52 shrink-0 rounded-2xl object-cover object-top ring-4 ring-pink-200" />
+            <img src={profileImg} alt="홍민하 프로필 사진" className="aspect-[3/4] w-32 sm:w-52 shrink-0 rounded-2xl object-cover object-top ring-4 ring-white shadow-lg" />
           </Reveal>
 
           <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 md:grid-cols-4">
@@ -342,6 +343,7 @@ export const Portfolio: React.FC = () => {
               </div>
             ))}
           </dl>
+          </div>
         </section>
 
         <Section id="projects" title="대표 프로젝트" lead="실무 2건과 AI 에이전트 1건입니다." tinted>
