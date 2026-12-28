@@ -23,12 +23,12 @@ export const AboutSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white mb-4">
             개발자 소개 &amp; 경력·교육 이력
           </h2>
-          <p className="text-base text-[#a8a8b3]">
+          <p className="text-base text-[#c6c6ce]">
             2년차 풀스택 AI·웹 개발자 홍민하입니다. 실무 개발 경험과 AI 국비 과정을 통해 지속 성장하고 있습니다.
           </p>
         </motion.div>
 
-        {/* Career Timeline Section (Temporarily commented out)
+        {/* Career Timeline Section */}
         <div className="mb-16">
           <div className="flex items-center gap-2 mb-8">
             <Briefcase className="w-5 h-5 text-[#f472b6]" />
@@ -48,9 +48,11 @@ export const AboutSection: React.FC = () => {
                     <span className="text-xs font-mono font-bold text-[#f472b6] bg-[#111113] px-3 py-1 rounded-full border border-[#f472b6]/30">
                       {item.role}
                     </span>
-                    <span className="text-xs font-mono text-[#a8a8b3] bg-[#111113] px-2.5 py-0.5 rounded border border-white/10">
-                      {item.period}
-                    </span>
+                    {item.period && (
+                      <span className="text-xs font-mono text-[#c6c6ce] bg-[#111113] px-2.5 py-0.5 rounded border border-white/10">
+                        {item.period}
+                      </span>
+                    )}
                   </div>
 
                   <h4 className="text-2xl font-heading font-bold text-white mt-3 mb-1">
@@ -62,7 +64,7 @@ export const AboutSection: React.FC = () => {
                   </p>
 
                   <div className="space-y-2.5 bg-[#111113]/70 p-4 rounded-xl border border-white/5">
-                    <span className="text-[11px] font-mono text-[#a8a8b3] uppercase block mb-1">담당 업무 및 성과</span>
+                    <span className="text-xs font-mono text-[#c6c6ce] uppercase block mb-1">담당 업무 및 성과</span>
                     {item.duties.map((duty, idx) => (
                       <div key={idx} className="flex items-start gap-2 text-xs text-[#f4f4f5]">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#f472b6] mt-0.5 shrink-0" />
@@ -71,16 +73,10 @@ export const AboutSection: React.FC = () => {
                     ))}
                   </div>
                 </div>
-
-                <div className="pt-4 border-t border-white/10 mt-6 flex items-center justify-between text-xs font-mono text-[#8c8c97]">
-                  <span>Stack: React / Spring Boot / Node.js / MariaDB</span>
-                  <span className="text-emerald-400">Verified</span>
-                </div>
               </div>
             ))}
           </div>
         </div>
-        */}
 
         {/* Education & AI Bootcamp Section */}
         <div className="mb-16">
@@ -112,7 +108,7 @@ export const AboutSection: React.FC = () => {
                         {isInProgress ? <Sparkles className="w-3.5 h-3.5" /> : <Award className="w-3.5 h-3.5" />}
                         <span>{edu.status}</span>
                       </span>
-                      <span className="text-[11px] font-mono text-[#a8a8b3] bg-[#111113] px-2.5 py-0.5 rounded-lg border border-white/10">
+                      <span className="text-xs font-mono text-[#c6c6ce] bg-[#111113] px-2.5 py-0.5 rounded-lg border border-white/10">
                         {edu.period}
                       </span>
                     </div>
@@ -125,7 +121,7 @@ export const AboutSection: React.FC = () => {
                     </p>
 
                     <div className="space-y-2 bg-[#111113]/70 p-3.5 rounded-xl border border-white/5 mb-4">
-                      <span className="text-[10px] font-mono text-[#a8a8b3] uppercase block mb-1">핵심 교육 과정 및 항목</span>
+                      <span className="text-xs font-mono text-[#c6c6ce] uppercase block mb-1">핵심 교육 과정 및 항목</span>
                       {edu.details.map((detail, idx) => (
                         <div key={idx} className="flex items-start gap-2 text-xs text-[#f4f4f5]">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#f472b6] mt-0.5 shrink-0" />
@@ -139,7 +135,7 @@ export const AboutSection: React.FC = () => {
                     {edu.skills.map((skill, sIdx) => (
                       <span
                         key={sIdx}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#111113] text-[#a8a8b3] border border-white/10"
+                        className="text-xs font-mono px-2 py-0.5 rounded bg-[#111113] text-[#c6c6ce] border border-white/10"
                       >
                         #{skill}
                       </span>
@@ -174,21 +170,21 @@ export const AboutSection: React.FC = () => {
                 Full Stack AI / Web Developer
               </p>
 
-              <p className="text-xs text-[#a8a8b3] leading-relaxed mb-6">
+              <p className="text-xs text-[#c6c6ce] leading-relaxed mb-6">
                 &quot;보기 좋은 화면을 넘어, 대용량 데이터 환경에서도 멈춤 없이 안정적으로 동작하는 고품질 서비스를 만듭니다.&quot;
               </p>
 
               <div className="space-y-2.5 pt-4 border-t border-white/10 text-xs font-mono text-[#f4f4f5]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[#8c8c97]">주요 스택</span>
+                  <span className="text-[#ababb5]">주요 스택</span>
                   <span className="text-[#f472b6]">React, Spring Boot, Node.js</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#8c8c97]">데이터베이스</span>
+                  <span className="text-[#ababb5]">데이터베이스</span>
                   <span className="text-emerald-400">MariaDB, PostgreSQL, MySQL</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#8c8c97]">핵심 역량</span>
+                  <span className="text-[#ababb5]">핵심 역량</span>
                   <span className="text-white">DB Optimization &amp; Race Condition Guard</span>
                 </div>
               </div>
@@ -203,8 +199,8 @@ export const AboutSection: React.FC = () => {
                 <Target className="w-5 h-5 text-[#f472b6]" />
                 <span>1. 문제의 원인을 끝까지 추적해 '뿌리'를 해결합니다</span>
               </h4>
-              <p className="text-xs text-[#a8a8b3] leading-relaxed">
-                N+1 쿼리, Full Table Scan, LOT 번호 동시성 중복 등 실무에서 발생하는 기술적 문제를 임시 임시방편이 아닌 인덱싱, 트랜잭션, 시퀀스 등 원인부터 분석해 완전 해결합니다.
+              <p className="text-xs text-[#c6c6ce] leading-relaxed">
+                N+1 쿼리, Full Table Scan, LOT 번호 동시성 중복 등 실무에서 발생하는 기술적 문제를 임시방편이 아닌 인덱싱, 트랜잭션, 시퀀스 등 원인부터 분석해 완전 해결합니다.
               </p>
             </div>
 
@@ -213,7 +209,7 @@ export const AboutSection: React.FC = () => {
                 <Users className="w-5 h-5 text-[#f472b6]" />
                 <span>2. 기능 확장과 유지보수가 용이한 코드를 작성합니다</span>
               </h4>
-              <p className="text-xs text-[#a8a8b3] leading-relaxed">
+              <p className="text-xs text-[#c6c6ce] leading-relaxed">
                 기능 단위 컴포넌트 분리, 명확한 네이밍, Controller/Service 레이어드 아키텍처 적용으로 동료 개발자가 쉽게 이해하고 빠르게 확장할 수 있는 표준화된 코드를 작성합니다.
               </p>
             </div>
@@ -223,7 +219,7 @@ export const AboutSection: React.FC = () => {
                 <Flame className="w-5 h-5 text-[#f472b6]" />
                 <span>3. 검증된 안정성과 쾌적한 UX를 최우선으로 둡니다</span>
               </h4>
-              <p className="text-xs text-[#a8a8b3] leading-relaxed">
+              <p className="text-xs text-[#c6c6ce] leading-relaxed">
                 Axios Interceptor 401 감지 자동 세션 재발급, 가상 스크롤 페이징, Promise.all API 병렬 처리로 사용자가 작업 중 불편이나 지연을 전혀 겪지 않도록 차분히 보호합니다.
               </p>
             </div>

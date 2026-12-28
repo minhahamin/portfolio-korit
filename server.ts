@@ -4,7 +4,7 @@ import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import { analyzeLogText } from "./server/analyzeLog";
-import { createContactMessage, listContactMessages, deleteContactMessage } from "./server/contactStore";
+import { createContactMessage } from "./server/contactStore";
 
 dotenv.config();
 
@@ -38,42 +38,21 @@ async function startServer() {
     }
   });
 
-  // API Route: Contact Form Handler (Actual Implementation)
+  // API Route: Contact Form Handler
   app.post("/api/contact", async (req, res) => {
     const { name, email, company, message, type } = req.body;
     if (!name || !email || !message) {
       return res.status(400).json({ error: "필수 항목(성함, 회신 이메일, 작성 내용)을 모두 작성해 주세요." });
     }
 
-    const newMessage = await createContactMessage({ name, email, company, message, type });
-
-    return res.json({
-      success: true,
-      id: newMessage.id,
-      timestamp: newMessage.createdAt,
-      mailSentStatus: newMessage.mailSentStatus,
-      message: "메시지가 성공적으로 수신되어 서버 메시지함에 저장되었습니다."
-    });
-  });
-
-  // API Route: Get Saved Messages List
-  app.get("/api/contact/messages", (req, res) => {
-    const messages = listContactMessages();
-    return res.json({
-      total: messages.length,
-      messages
-    });
-  });
-
-  // API Route: Delete a Saved Message
-  app.delete("/api/contact/messages/:id", (req, res) => {
-    const { id } = req.params;
-    if (deleteContactMessage(id)) {
-      return res.json({ success: true, message: "메시지가 삭제되었습니다." });
+    try {
+      await createContactMessage({ name, email, company, message, type });
+      return res.json({ success: true });
+    } catch (err) {
+      console.error("Contact delivery failed:", err);
+      return res.status(502).json({ error: "전송에 실패했습니다. 위의 이메일 주소로 직접 보내주세요." });
     }
-    return res.status(404).json({ error: "메시지를 찾을 수 없습니다." });
   });
-
 
   // Vite integration
   if (process.env.NODE_ENV !== "production") {

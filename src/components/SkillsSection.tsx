@@ -1,26 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, animate, useInView } from 'motion/react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Server, Activity, Cloud, CheckCircle2, Cpu, Wrench } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
-
-const LevelCounter: React.FC<{ value: number; delay: number }> = ({ value, delay }) => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, value, {
-      duration: 2.4,
-      delay,
-      ease: [0.25, 1, 0.5, 1],
-      onUpdate: (v) => setN(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, value, delay]);
-
-  return <span ref={ref}>숙련도 {n}%</span>;
-};
 
 export const SkillsSection: React.FC = () => {
 
@@ -55,7 +36,7 @@ export const SkillsSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white mb-4">
             보이지 않는 곳을 다루는 기술 역량
           </h2>
-          <p className="text-base text-[#a8a8b3]">
+          <p className="text-base text-[#c6c6ce]">
             백엔드 아키텍처부터 관찰도구(Observability), 그리고 서버리스/컨테이너 배포까지 체계적인 도구 모음을 갖추고 있습니다.
           </p>
         </motion.div>
@@ -88,7 +69,7 @@ export const SkillsSection: React.FC = () => {
                     {cat.category}
                   </h3>
                 </div>
-                <p className="text-xs text-[#a8a8b3] leading-relaxed">
+                <p className="text-xs text-[#c6c6ce] leading-relaxed">
                   {cat.description}
                 </p>
               </div>
@@ -113,7 +94,7 @@ export const SkillsSection: React.FC = () => {
                 <h3 className="text-lg font-heading font-bold text-white">
                   {currentCategory.category}
                 </h3>
-                <span className="text-xs font-mono text-[#a8a8b3]">
+                <span className="text-xs font-mono text-[#c6c6ce]">
                   {currentCategory.skills.length} 개의 핵심 기술 스택
                 </span>
               </div>
@@ -128,40 +109,17 @@ export const SkillsSection: React.FC = () => {
                     <span className="text-sm font-bold text-white font-heading">{skill.name}</span>
                     <div className="flex gap-1">
                       {skill.tags.map((tag, tIdx) => (
-                        <span key={tIdx} className="text-[10px] font-mono text-[#f472b6] bg-[#1c1c21] px-2 py-0.5 rounded border border-[#f472b6]/20">
+                        <span key={tIdx} className="text-xs font-mono text-[#f472b6] bg-[#1c1c21] px-2 py-0.5 rounded border border-[#f472b6]/20">
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <span className="text-xs font-mono text-[#f472b6] font-bold">
-                    <LevelCounter value={skill.level} delay={idx * 0.25} />
-                  </span>
                 </div>
 
-                <p className="text-xs text-[#a8a8b3] mb-3 leading-relaxed">
+                <p className="text-xs text-[#c6c6ce] leading-relaxed">
                   {skill.description}
                 </p>
-
-                {/* Progress bar */}
-                <div className="w-full h-2 rounded-full bg-[#1c1c21] overflow-hidden p-0.5 border border-white/10">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 2.4, delay: idx * 0.25, ease: [0.25, 1, 0.5, 1] }}
-                    className="relative h-full rounded-full bg-gradient-to-r from-[#2a2a31] via-[#f472b6] to-[#f472b6] shadow-[0_0_10px_rgba(244,114,182,0.5)] overflow-hidden"
-                  >
-                    <motion.span
-                      aria-hidden
-                      initial={{ x: '-100%' }}
-                      whileInView={{ x: '250%' }}
-                      viewport={{ once: true, margin: "-40px" }}
-                      transition={{ duration: 1.2, delay: idx * 0.25 + 2.2, ease: 'easeOut' }}
-                      className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent"
-                    />
-                  </motion.div>
-                </div>
               </div>
             ))}
           </div>

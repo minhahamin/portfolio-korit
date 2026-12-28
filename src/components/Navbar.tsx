@@ -18,12 +18,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
   }, []);
 
   const navLinks = [
+    { name: "프로젝트", href: "#projects" },
+    { name: "소개", href: "#about" },
+    { name: "기술 스택", href: "#skills" },
+    { name: "근본 해결 사례", href: "#root-cause" },
     { name: "핵심 키워드", href: "#keywords" },
     { name: "AI 로그 분석기", href: "#ai-analyzer" },
-    { name: "근본 해결 사례", href: "#root-cause" },
-    { name: "프로젝트", href: "#projects" },
-    { name: "기술 스택", href: "#skills" },
-    { name: "소개", href: "#about" },
     { name: "문의", href: "#contact" },
   ];
 
@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             <span className="font-heading font-bold text-lg text-white group-hover:text-[#f472b6] transition-colors flex items-center gap-1.5">
               HongMinHa
             </span>
-            <span className="text-[10px] font-mono text-[#a8a8b3] tracking-wider uppercase flex items-center gap-1">
+            <span className="text-xs font-mono text-[#c6c6ce] tracking-wider uppercase flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Digital Sentinel
             </span>
@@ -65,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-[#f472b6] text-[#111113] font-semibold shadow-[0_0_12px_rgba(244,114,182,0.5)]'
-                    : 'text-[#a8a8b3] hover:text-white hover:bg-white/5'
+                    : 'text-[#c6c6ce] hover:text-white hover:bg-white/5'
                 }`}
               >
                 {link.name}
@@ -104,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-sm text-[#a8a8b3] hover:text-[#f472b6] hover:bg-[#1c1c21] transition-colors"
+                className="px-3 py-2.5 rounded-lg text-sm text-[#c6c6ce] hover:text-[#f472b6] hover:bg-[#1c1c21] transition-colors"
               >
                 {link.name}
               </a>

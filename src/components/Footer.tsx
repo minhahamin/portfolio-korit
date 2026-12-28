@@ -19,19 +19,19 @@ export const Footer: React.FC = () => {
             <span className="font-heading font-bold text-white text-sm">
               HongMinHa Portfolio
             </span>
-            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-2 py-0.5 rounded">
+            <span className="text-xs font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-2 py-0.5 rounded">
               SYSTEM ONLINE
             </span>
           </div>
 
-          <p className="text-[#8c8c97] text-center md:text-left max-w-md">
+          <p className="text-[#ababb5] text-center md:text-left max-w-md">
             &quot;로그 속의 보이지 않는 단서를 추적하여, 사용자의 눈에 보이는 일상을 빈틈없이 수호합니다.&quot;
           </p>
         </div>
 
         {/* Copyright & Scroll To Top */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 text-[#a8a8b3]">
-          <span className="font-mono text-[11px]">
+        <div className="flex flex-col sm:flex-row items-center gap-4 text-[#c6c6ce]">
+          <span className="font-mono text-xs">
             &copy; {new Date().getFullYear()} Hong Minha. All Rights Reserved.
           </span>
 

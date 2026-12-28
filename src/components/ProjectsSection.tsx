@@ -58,14 +58,14 @@ export const ProjectsSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white mb-4">
             핵심 대표 프로젝트 &amp; 시스템
           </h2>
-          <p className="text-base text-[#a8a8b3]">
+          <p className="text-base text-[#c6c6ce]">
             분산 트레이싱, 오염 방지 가드, 그리고 고가용성 백엔드 시스템을 직접 아키텍팅하고 구축한 프로젝트입니다.
           </p>
         </motion.div>
 
         {/* Filter Tabs */}
-        <div className="flex justify-center mb-10 overflow-x-auto">
-          <div role="tablist" className="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-[#1c1c21] border border-white/10">
+        <div className="flex justify-center mb-10">
+          <div role="tablist" className="inline-flex flex-wrap justify-center items-center gap-1 p-1.5 rounded-2xl bg-[#1c1c21] border border-white/10">
             {tags.map(({ key, label, Icon }) => {
               const active = selectedTag === key;
               const count = PORTFOLIO_PROJECTS.filter((p) => matchTag(p, key)).length;
@@ -76,7 +76,7 @@ export const ProjectsSection: React.FC = () => {
                   aria-selected={active}
                   onClick={() => setSelectedTag(key)}
                   className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors ${
-                    active ? 'text-[#111113]' : 'text-[#a8a8b3] hover:text-white'
+                    active ? 'text-[#111113]' : 'text-[#c6c6ce] hover:text-white'
                   }`}
                 >
                   {active && (
@@ -88,8 +88,8 @@ export const ProjectsSection: React.FC = () => {
                   )}
                   <Icon className="w-4 h-4 relative z-10" />
                   <span className="relative z-10">{label}</span>
-                  <span className={`relative z-10 text-[11px] font-mono px-1.5 py-0.5 rounded-md ${
-                    active ? 'bg-black/15' : 'bg-white/5 text-[#8c8c97]'
+                  <span className={`relative z-10 text-xs font-mono px-1.5 py-0.5 rounded-md ${
+                    active ? 'bg-black/15' : 'bg-white/5 text-[#ababb5]'
                   }`}>
                     {count}
                   </span>
@@ -112,15 +112,15 @@ export const ProjectsSection: React.FC = () => {
             >
               <div>
                 {/* Header Tag & Period */}
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-mono font-bold text-[#f472b6] bg-[#111113] px-2.5 py-0.5 rounded-full border border-[#f472b6]/30 truncate max-w-[60%]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="text-xs font-mono font-bold text-[#f472b6] bg-[#111113] px-2.5 py-0.5 rounded-full border border-[#f472b6]/30 max-w-full">
                     {project.role}
                   </span>
-                  <span className="text-xs font-mono text-[#8c8c97] shrink-0">{project.period}</span>
+                  <span className="text-xs font-mono text-[#ababb5] shrink-0">{project.period}</span>
                 </div>
 
                 {project.experience && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-amber-300 bg-amber-950/50 border border-amber-400/40 px-2.5 py-0.5 rounded-full mb-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-amber-300 bg-amber-950/50 border border-amber-400/40 px-2.5 py-0.5 rounded-full mb-2">
                     <Briefcase className="w-3 h-3" />
                     {project.experience}
                   </span>
@@ -129,12 +129,12 @@ export const ProjectsSection: React.FC = () => {
                 {/* Project Title */}
                 <h3 
                   onClick={() => openProjectModal(project)}
-                  className="text-xl font-heading font-bold text-white mb-2 group-hover:text-[#f472b6] transition-colors leading-snug cursor-pointer line-clamp-2"
+                  className="text-xl font-heading font-bold text-white mb-2 group-hover:text-[#f472b6] transition-colors leading-snug cursor-pointer line-clamp-3"
                 >
                   {project.title}
                 </h3>
 
-                <p className="text-xs text-[#a8a8b3] leading-relaxed mb-4 line-clamp-2">
+                <p className="text-xs text-[#c6c6ce] leading-relaxed mb-4 line-clamp-2">
                   {project.subtitle}
                 </p>
 
@@ -142,18 +142,15 @@ export const ProjectsSection: React.FC = () => {
                 {project.screenshots && project.screenshots.length > 0 && (
                   <div 
                     onClick={() => openProjectModal(project)}
-                    className="mb-4 relative rounded-xl overflow-hidden border border-[#f472b6]/30 group/img cursor-pointer bg-[#111113]"
+                    className="hidden sm:block mb-4 relative rounded-xl overflow-hidden border border-[#f472b6]/30 group/img cursor-pointer bg-[#111113]"
                   >
                     <img 
                       src={project.screenshots[0].url} 
                       alt={project.screenshots[0].title} 
                       className={`w-full h-36 object-cover ${project.screenshots[0].focus === 'center' ? 'object-center' : 'object-top'} transition-transform duration-500 group-hover/img:scale-105`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#111113] via-black/30 to-transparent flex items-end justify-between p-3">
-                      <span className="text-[10px] font-mono font-bold text-[#f472b6] bg-[#111113]/90 px-2 py-0.5 rounded border border-[#f472b6]/30 backdrop-blur-sm">
-                        {project.screenshots[0].tag}
-                      </span>
-                      <span className="flex items-center gap-1 text-[11px] font-mono text-white bg-[#f472b6]/80 text-[#111113] px-2.5 py-1 rounded-lg font-bold shadow-lg">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#111113] via-black/30 to-transparent flex items-end justify-end p-3">
+                      <span className="flex items-center gap-1 text-xs font-mono text-white bg-[#f472b6]/80 text-[#111113] px-2.5 py-1 rounded-lg font-bold shadow-lg">
                         <ImageIcon className="w-3.5 h-3.5" />
                         <span>화면 갤러리 ({project.screenshots.length}장)</span>
                       </span>
@@ -161,20 +158,6 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 )}
 
-                {/* Architecture Highlights (top 2 only; full list in modal) */}
-                <ul className="space-y-2 mb-5">
-                  {project.architectureHighlights.slice(0, 2).map((hl, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs text-[#f4f4f5]">
-                      <span className="w-1 h-1 rounded-full bg-[#f472b6] mt-1.5 shrink-0" />
-                      <span className="leading-relaxed line-clamp-2">{hl}</span>
-                    </li>
-                  ))}
-                  {project.architectureHighlights.length > 2 && (
-                    <li className="text-[11px] font-mono text-[#8c8c97] pl-3">
-                      +{project.architectureHighlights.length - 2}개 더 보기
-                    </li>
-                  )}
-                </ul>
               </div>
 
               {/* Card Footer: Outcome & Action */}
@@ -187,7 +170,7 @@ export const ProjectsSection: React.FC = () => {
                 <div className="flex flex-col gap-3 pt-2">
                   <div className="flex flex-wrap gap-x-2 gap-y-1">
                     {project.techStack.slice(0, 3).map((tech, idx) => (
-                      <span key={idx} className="text-[10px] font-mono text-[#8c8c97]">
+                      <span key={idx} className="text-xs font-mono text-[#ababb5]">
                         #{tech}
                       </span>
                     ))}
@@ -230,7 +213,7 @@ export const ProjectsSection: React.FC = () => {
             <div className="bg-[#1c1c21] border border-[#f472b6]/40 rounded-2xl max-w-4xl w-full p-5 sm:p-8 max-h-[92vh] overflow-y-auto relative shadow-2xl glass-card text-white">
               <button
                 onClick={() => setActiveProjectModal(null)}
-                className="absolute top-4 right-4 text-[#a8a8b3] hover:text-white text-xs font-mono bg-[#111113] px-3 py-1.5 rounded-lg border border-white/10 z-10 hover:border-[#f472b6] transition-all"
+                className="absolute top-4 right-4 text-[#c6c6ce] hover:text-white text-xs font-mono bg-[#111113] px-3 py-1.5 rounded-lg border border-white/10 z-10 hover:border-[#f472b6] transition-all"
               >
                 ✕ ESC (닫기)
               </button>
@@ -239,7 +222,7 @@ export const ProjectsSection: React.FC = () => {
                 <span className="text-xs font-mono font-bold text-[#f472b6] bg-[#111113] px-2.5 py-0.5 rounded border border-[#f472b6]/30">
                   {activeProjectModal.role}
                 </span>
-                <span className="text-xs font-mono text-[#8c8c97]">{activeProjectModal.period}</span>
+                <span className="text-xs font-mono text-[#ababb5]">{activeProjectModal.period}</span>
               </div>
 
               {activeProjectModal.experience && (
@@ -253,7 +236,7 @@ export const ProjectsSection: React.FC = () => {
                 {activeProjectModal.title}
               </h3>
 
-              <p className="text-xs sm:text-sm text-[#a8a8b3] mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#c6c6ce] mb-6 leading-relaxed">
                 {activeProjectModal.subtitle}
               </p>
 
@@ -317,7 +300,7 @@ export const ProjectsSection: React.FC = () => {
                     <h5 className="text-sm font-bold text-[#f472b6] mb-1">
                       {activeProjectModal.screenshots[activeImageIdx].title}
                     </h5>
-                    <p className="text-xs text-[#a8a8b3] leading-relaxed">
+                    <p className="text-xs text-[#c6c6ce] leading-relaxed">
                       {activeProjectModal.screenshots[activeImageIdx].description}
                     </p>
                   </div>
@@ -336,7 +319,7 @@ export const ProjectsSection: React.FC = () => {
                       >
                         <img src={screen.url} alt={screen.title} className="w-full h-full object-cover" />
                         <div className="absolute inset-0 bg-black/20 flex items-end p-1">
-                          <span className="text-[9px] font-mono text-white bg-black/70 px-1 py-0.5 rounded truncate w-full text-center">
+                          <span className="text-xs font-mono text-white bg-black/70 px-1 py-0.5 rounded truncate w-full text-center">
                             {screen.tag}
                           </span>
                         </div>
@@ -373,7 +356,7 @@ export const ProjectsSection: React.FC = () => {
 
               {activeProjectModal.logObservabilityUsed.length > 0 && (
                 <div className="mb-6">
-                  <h4 className="text-xs font-mono text-[#a8a8b3] uppercase mb-2">활용 관찰도구 (Observability)</h4>
+                  <h4 className="text-xs font-mono text-[#c6c6ce] uppercase mb-2">활용 관찰도구 (Observability)</h4>
                   <div className="flex flex-wrap gap-1.5">
                     {activeProjectModal.logObservabilityUsed.map((tool, idx) => (
                       <span key={idx} className="text-xs font-mono text-emerald-300 bg-emerald-950/50 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
@@ -385,7 +368,7 @@ export const ProjectsSection: React.FC = () => {
               )}
 
               <div className="mb-6">
-                <h4 className="text-xs font-mono text-[#a8a8b3] uppercase mb-2">사용된 전체 기술 스택</h4>
+                <h4 className="text-xs font-mono text-[#c6c6ce] uppercase mb-2">사용된 전체 기술 스택</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {activeProjectModal.techStack.map((tech, idx) => (
                     <span key={idx} className="text-xs font-mono text-[#f472b6] bg-[#111113] px-2.5 py-1 rounded-lg border border-[#f472b6]/20">
@@ -453,7 +436,7 @@ export const ProjectsSection: React.FC = () => {
                 <h4 className="text-sm font-bold text-[#f472b6]">
                   {activeProjectModal.screenshots[activeImageIdx].title}
                 </h4>
-                <p className="text-xs text-[#a8a8b3] mt-1">
+                <p className="text-xs text-[#c6c6ce] mt-1">
                   {activeProjectModal.screenshots[activeImageIdx].description}
                 </p>
               </div>

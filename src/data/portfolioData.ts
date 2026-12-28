@@ -1,4 +1,16 @@
 import { KeywordItem, IncidentPostMortem, PortfolioProject, SkillCategory, CareerItem } from '../types';
+import malloSearchImg from '../assets/images/mallo_search.jpg';
+import malloMainImg from '../assets/images/mallo_main.jpg';
+import malloAdminImg from '../assets/images/mallo_admin.jpg';
+import saebomReceptionImg from '../assets/images/saebom_reception.jpg';
+import saebomDoctorImg from '../assets/images/saebom_doctor.jpg';
+import saebomPatientImg from '../assets/images/saebom_patient.jpg';
+import ongyeolAskImg from '../assets/images/ongyeol_ask.jpg';
+import ongyeolDashboardImg from '../assets/images/ongyeol_dashboard.jpg';
+import ongyeolPurchasesImg from '../assets/images/ongyeol_purchases.jpg';
+import sseobomHomeImg from '../assets/images/sseobom_home.jpg';
+import sseobomDetailImg from '../assets/images/sseobom_detail.jpg';
+import sseobomApplicantsImg from '../assets/images/sseobom_applicants.jpg';
 import mesRecipeBomImg from '../assets/images/mes_recipe_bom_1783057599970.jpg';
 import mesWorkOrderImg from '../assets/images/mes_work_order_1783057612541.jpg';
 import mesHaccpTempImg from '../assets/images/mes_haccp_temp_1783057625762.jpg';
@@ -45,7 +57,7 @@ export const CAREER_HISTORY: CareerItem[] = [
     id: "insight",
     company: "(주)인사이트",
     role: "웹개발 / 책임",
-    period: "재직 경험",
+    period: "",
     summary: "세이프위드 현장 안전관리 시스템 개발",
     duties: [
       "현장 운영 / 안전 / 근로자 / 협력사 관리 기능을 통합한 웹 시스템 설계 및 개발",
@@ -84,8 +96,8 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     id: "est-camp-ai-human",
     institution: "코리아IT아카데미 부산점 (이스트캠프)",
     course: "[이스트캠프] AI 휴먼(멀티모달, TTS, STT, 프롬프트 엔지니어링, RAG) (7회차)",
-    period: "2026-06-23 ~ 2026-11-18 (수강 중)",
-    status: "수강 중",
+    period: "2026-06-23 ~ 2026-11-18",
+    status: "수강 완료",
     details: [
       "멀티모달 AI 연동 및 TTS / STT 기반 음성·언어 데이터 처리 실습",
       "프롬프트 엔지니어링 및 RAG(검색 증강 생성) 기법을 활용한 지식 인텔리전스 엔진 구축",
@@ -163,7 +175,7 @@ export const INCIDENT_POST_MORTEMS: IncidentPostMortem[] = [
     title: "MES 생산관리 시스템: 대용량 데이터 조회 최적화",
     category: "Database Optimization",
     symptom: "생산 이력 조회 화면에서 5,000건 이상 데이터 조회 시 응답 시간 5초 이상 소요 및 화면 멈춤 발생",
-    logClue: "MariaDB Slow Query Log에서 `Seq Scan on production_history` (cost=0.00..15200.00) 및 반복적인 N+1 SELECT Query 감지",
+    logClue: "MariaDB Slow Query Log에서 production_history 조회 지연 확인, EXPLAIN 결과 type=ALL(Full Table Scan) 및 반복적인 N+1 SELECT Query 감지",
     rootCause: "인덱스 미설정 컬럼(생산일자, LOT번호) 조건 조회로 인한 Full Table Scan, JOIN 미사용으로 N+1 쿼리 발생, 서버/클라이언트 페이징 미구현",
     solution: "조회 조건 컬럼에 복합 인덱스(prod_date, lot_number) 추가, JOIN 기반 쿼리로 N+1 제거, 서버 페이징 처리 및 프론트 가상 스크롤(Virtual Scroll) 적용",
     impact: "평균 응답 시간 5,200ms → 280ms (약 95% 성능 개선), 대용량 이력 조회 시 쾌적한 UX 제공",
@@ -400,7 +412,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     keyOutcome: "정지 로그 → MCP 조회 → 근거 기반 리포트 생성까지 이어지는 다운타임 분석 서비스 구현, 계약 준수율 1.000 달성 및 Railway 배포 완료",
     techStack: ["Full Stack", "Python", "FastAPI", "LangChain", "MCP", "Pydantic", "Langfuse", "Next.js", "React", "PostgreSQL", "Railway"],
     githubUrl: "https://github.com/aihuman-7th/proj2-2",
-    demoUrl: "https://mestory-app.up.railway.app/",
+    // 데모 서버 복구 후 주석 해제
+    // demoUrl: "https://mestory-app.up.railway.app/",
     featured: true,
     screenshots: [
       {
@@ -502,7 +515,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     keyOutcome: "코드 레벨 가드레일 기반 의료 AI 에이전트 구현 — 평가 정확도 98%·근거 인용 100%, pytest 337 + E2E 39 CI 통과 및 Railway 배포 완료",
     techStack: ["Full Stack", "Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "MCP", "Function Calling", "RBAC", "Playwright", "Docker", "Railway"],
     githubUrl: "https://github.com/minhahamin/mediRail",
-    demoUrl: "https://medirail-web-production.up.railway.app",
+    // 데모 서버 복구 후 주석 해제
+    // demoUrl: "https://medirail-web-production.up.railway.app",
     featured: true,
     screenshots: [
       {
@@ -570,7 +584,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     keyOutcome: "5개 역할 에이전트의 재작업 루프 포함 협업 파이프라인 구현, 실모델(OpenRouter) + Postgres 연동 상태로 Railway 배포 완료",
     techStack: ["Full Stack", "Python", "FastAPI", "LangGraph", "Next.js", "TypeScript", "PostgreSQL", "Railway"],
     githubUrl: "https://github.com/minhahamin/ai-agent-company",
-    demoUrl: "https://ai-agent-company-production.up.railway.app/",
+    // 데모 서버 복구 후 주석 해제
+    // demoUrl: "https://ai-agent-company-production.up.railway.app/",
     featured: true,
     screenshots: [
       {
@@ -608,7 +623,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     keyOutcome: "CSV·영수증 → LLM 분류 → 예산 알림·월 리포트·절약 팁으로 이어지는 개인 재무 에이전트 구현 및 Railway 배포 완료",
     techStack: ["Full Stack", "Python", "FastAPI", "LangGraph", "LangChain", "Pandas", "SQLite", "React", "TypeScript", "Recharts", "Railway"],
     githubUrl: "https://github.com/minhahamin/PennyWise",
-    demoUrl: "https://pennywise-production-9cf8.up.railway.app/",
+    // 데모 서버 복구 후 주석 해제
+    // demoUrl: "https://pennywise-production-9cf8.up.railway.app/",
     featured: true,
     screenshots: [
       {
@@ -647,7 +663,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     keyOutcome: "ERP + AI 챗봇 B2B SaaS 구현 — AI 계층까지 일관된 RBAC와 사람 확인 기반 액션 제안 구조로 Railway 배포 완료",
     techStack: ["Full Stack", "React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Gemini API", "Function Calling", "RBAC", "Docker", "Railway"],
     githubUrl: "https://github.com/minhahamin/SmartERP",
-    demoUrl: "https://smart-erp-fe-production.up.railway.app",
+    // 데모 서버 복구 후 주석 해제
+    // demoUrl: "https://smart-erp-fe-production.up.railway.app",
     featured: true,
     screenshots: [
       {
@@ -692,7 +709,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     keyOutcome: "실제 검색 결과 기반 URL 검증을 통과한 학습 로드맵 생성(예: React Hooks 3회전·29.5초·자료 9개, 재시도 0회) 및 Railway 배포 완료",
     techStack: ["Full Stack", "Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React", "Vite", "Gemini API", "Tavily", "ReAct", "Railway"],
     githubUrl: "https://github.com/minhahamin/LearnPath",
-    demoUrl: "https://frontend-production-c5ba.up.railway.app",
+    // 데모 서버 복구 후 주석 해제
+    // demoUrl: "https://frontend-production-c5ba.up.railway.app",
     featured: true,
     screenshots: [
       {
@@ -708,6 +726,110 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         tag: "학습 로드맵"
       },
     ]
+  },
+  {
+    id: "project-mallo",
+    category: "personal",
+    title: "Mallo Shopping (문장 검색 쇼핑몰)",
+    subtitle: "'5만 원 이하 캠핑 선물'처럼 말하듯 검색하는 쇼핑몰과 관리자 페이지",
+    role: "풀스택 개발자 (개인 프로젝트)",
+    period: "개인 프로젝트",
+    summary: "문장에서 가격과 카테고리를 읽어 조건으로 거르고, 남은 말로 상품 순위를 정하는 쇼핑몰입니다.",
+    architectureHighlights: [
+      "문장에서 가격·카테고리를 추출한 뒤 글자 2-gram vector 유사도로 정렬",
+      "조건부 UPDATE로 재고를 차감해 초과 판매 방지",
+      "금액·쿠폰·적립금은 서버에서 계산",
+      "AI 없이 규칙 방식으로 동작하며 Claude API는 선택",
+    ],
+    logObservabilityUsed: [],
+    keyOutcome: "검색어 50개 평가: 가격 88%, 카테고리 90%, 둘 다 78% (규칙 방식)",
+    techStack: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "React", "TypeScript", "Vite"],
+    githubUrl: "https://github.com/minhahamin/mallo-shopping",
+    demoUrl: "https://mallo-shopping.onrender.com",
+    featured: false,
+    screenshots: [
+      { url: malloSearchImg, title: "문장 검색", description: "문장 검색", tag: "문장 검색" },
+      { url: malloMainImg, title: "메인 화면", description: "메인 화면", tag: "메인 화면" },
+      { url: malloAdminImg, title: "관리자 매출 대시보드", description: "관리자 매출 대시보드", tag: "관리자 매출 대시보드" },
+    ],
+  },
+  {
+    id: "project-saebom",
+    category: "personal",
+    title: "새봄의원 예약·EMR (병원 예약 관리)",
+    subtitle: "예약 → 접수 → 진료 기록 → 처방 → 이력 조회로 이어지는 병원 시스템",
+    role: "풀스택 개발자 (개인 프로젝트)",
+    period: "개인 프로젝트",
+    summary: "환자, 원무, 의사, 관리자 역할별 화면을 갖춘 작은 병원 시스템입니다.",
+    architectureHighlights: [
+      "부분 유니크 인덱스로 중복 예약 방지",
+      "역할별 접근 제어와 진료 기록 감사 로그",
+      "AI SOAP 초안(선택)은 메모만 전송하고 의사가 검토",
+      "로그인 실패 5회 시 5분 차단",
+    ],
+    logObservabilityUsed: [],
+    keyOutcome: "동시 예약 요청에도 DB에서 한 건만 성공하는 예약 구조",
+    techStack: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "React", "TypeScript", "Vite"],
+    githubUrl: "https://github.com/minhahamin/saeBom-hospital",
+    demoUrl: "https://saebom-hospital.onrender.com",
+    featured: false,
+    screenshots: [
+      { url: saebomReceptionImg, title: "원무 접수 데스크", description: "원무 접수 데스크", tag: "원무 접수 데스크" },
+      { url: saebomDoctorImg, title: "의사 진료실", description: "의사 진료실", tag: "의사 진료실" },
+      { url: saebomPatientImg, title: "환자 예약", description: "환자 예약", tag: "환자 예약" },
+    ],
+  },
+  {
+    id: "project-ongyeol",
+    category: "personal",
+    title: "온결 ERP (AI 도우미가 있는 ERP)",
+    subtitle: "발주 → 생산 → 출고 → 수금, 근태·급여·회계를 하나로 이은 ERP",
+    role: "풀스택 개발자 (개인 프로젝트)",
+    period: "개인 프로젝트",
+    summary: "말로 조회하고 발주 초안을 만드는 AI 도우미를 첫 화면에 둔 ERP입니다.",
+    architectureHighlights: [
+      "AI는 요청 해석만 하고 조회·권한·계산은 서버 코드가 처리",
+      "AI는 저장하지 않으며 사람이 확인한 초안만 등록",
+      "규칙 해석이 기본이고 Claude 호출에 실패해도 동작",
+      "사용량·납기 기반 발주 추천과 근거 표시",
+    ],
+    logObservabilityUsed: [],
+    keyOutcome: "업무 처리에서 회계 전표까지 자동으로 이어지는 흐름 구현",
+    techStack: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "React", "TypeScript", "Vite"],
+    githubUrl: "https://github.com/minhahamin/onGyeol-erp",
+    demoUrl: "https://ongyeol-erp.onrender.com",
+    featured: false,
+    screenshots: [
+      { url: ongyeolAskImg, title: "AI 도우미 조회", description: "AI 도우미 조회", tag: "AI 도우미 조회" },
+      { url: ongyeolDashboardImg, title: "대시보드", description: "대시보드", tag: "대시보드" },
+      { url: ongyeolPurchasesImg, title: "발주·입고", description: "발주·입고", tag: "발주·입고" },
+    ],
+  },
+  {
+    id: "project-sseobom",
+    category: "personal",
+    title: "써봄 (체험단 매칭 서비스)",
+    subtitle: "광고주와 블로거를 잇는 체험단 서비스. 선착순 모집의 정확성에 집중",
+    role: "풀스택 개발자 (개인 프로젝트)",
+    period: "개인 프로젝트",
+    summary: "모집 신청부터 리뷰 승인, 포인트 지급까지의 흐름을 구현한 체험단 서비스입니다.",
+    architectureHighlights: [
+      "선착순 모집과 대기자 자동 승계",
+      "포인트 충전 → 예치 → 지급 → 환급을 원장에 기록",
+      "국세청 API를 이용한 사업자 인증(키가 없으면 데모 모드)",
+      "AI는 리뷰 1차 검수만 하고 승인은 사람이 결정",
+    ],
+    logObservabilityUsed: [],
+    keyOutcome: "100명이 10자리에 동시 신청해도 선정 10명·대기 90명 (SQLite 테스트)",
+    techStack: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "React", "TypeScript", "Vite"],
+    githubUrl: "https://github.com/minhahamin/sseo-bom",
+    demoUrl: "https://sseobom-tssj.onrender.com",
+    featured: false,
+    screenshots: [
+      { url: sseobomHomeImg, title: "메인 화면", description: "메인 화면", tag: "메인 화면" },
+      { url: sseobomDetailImg, title: "캠페인 상세", description: "캠페인 상세", tag: "캠페인 상세" },
+      { url: sseobomApplicantsImg, title: "광고주 신청자 관리", description: "광고주 신청자 관리", tag: "광고주 신청자 관리" },
+    ],
   }
 ];
 

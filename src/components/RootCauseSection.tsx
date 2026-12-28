@@ -34,7 +34,7 @@ export const RootCauseSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white mb-4">
             근본 해결 (Root-Cause) 포스트모템 사례
           </h2>
-          <p className="text-base text-[#a8a8b3]">
+          <p className="text-base text-[#c6c6ce]">
             임시 조치나 재시작에 의존하지 않고, 장애의 뿌리를 잘라내어 동일한 인시던트가 두 번 다시 발생하지 않도록 조치한 아키텍처 개선 기록입니다.
           </p>
         </motion.div>
@@ -48,7 +48,7 @@ export const RootCauseSection: React.FC = () => {
               className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all duration-200 ${
                 filterCategory === cat
                   ? 'bg-[#f472b6] text-[#111113] shadow-[0_0_15px_rgba(244,114,182,0.4)]'
-                  : 'bg-[#1c1c21] text-[#a8a8b3] hover:text-white border border-white/10'
+                  : 'bg-[#1c1c21] text-[#c6c6ce] hover:text-white border border-white/10'
               }`}
             >
               {cat === 'ALL' ? '전체 보기' : cat}
@@ -77,10 +77,10 @@ export const RootCauseSection: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-mono text-[#f472b6] font-semibold bg-[#111113] px-2 py-0.5 rounded border border-[#f472b6]/20">
+                    <span className="text-xs font-mono text-[#f472b6] font-semibold bg-[#111113] px-2 py-0.5 rounded border border-[#f472b6]/20">
                       {incident.category}
                     </span>
-                    <span className="text-[11px] font-mono text-emerald-400 font-bold">
+                    <span className="text-xs font-mono text-emerald-400 font-bold">
                       {incident.metricsAfter}
                     </span>
                   </div>
@@ -89,13 +89,13 @@ export const RootCauseSection: React.FC = () => {
                     {incident.title}
                   </h3>
 
-                  <p className="text-xs text-[#a8a8b3] line-clamp-2 leading-relaxed mb-3">
+                  <p className="text-xs text-[#c6c6ce] line-clamp-2 leading-relaxed mb-3">
                     {incident.symptom}
                   </p>
 
                   <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
                     {incident.techStack.map((tech, idx) => (
-                      <span key={idx} className="text-[10px] font-mono text-[#8c8c97] bg-[#111113] px-2 py-0.5 rounded">
+                      <span key={idx} className="text-xs font-mono text-[#ababb5] bg-[#111113] px-2 py-0.5 rounded">
                         {tech}
                       </span>
                     ))}
@@ -121,7 +121,7 @@ export const RootCauseSection: React.FC = () => {
                 </div>
 
                 <div className="shrink-0 text-right">
-                  <div className="text-[10px] font-mono text-[#a8a8b3] uppercase">개선 성과</div>
+                  <div className="text-xs font-mono text-[#c6c6ce] uppercase">개선 성과</div>
                   <div className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-1 rounded-lg">
                     {selectedPostMortem.metricsAfter}
                   </div>
@@ -133,7 +133,7 @@ export const RootCauseSection: React.FC = () => {
                 
                 {/* Symptom */}
                 <div className="p-3.5 rounded-xl bg-[#111113]/80 border border-amber-500/30">
-                  <span className="text-[10px] font-mono text-amber-400 uppercase font-bold flex items-center gap-1 mb-1">
+                  <span className="text-xs font-mono text-amber-400 uppercase font-bold flex items-center gap-1 mb-1">
                     <AlertTriangle className="w-3.5 h-3.5" /> 현상 (Symptom)
                   </span>
                   <p className="text-xs text-[#f4f4f5] leading-relaxed">
@@ -143,7 +143,7 @@ export const RootCauseSection: React.FC = () => {
 
                 {/* Log Clue */}
                 <div className="p-3.5 rounded-xl bg-[#111113] border border-[#f472b6]/30">
-                  <span className="text-[10px] font-mono text-[#f472b6] uppercase font-bold flex items-center gap-1 mb-1">
+                  <span className="text-xs font-mono text-[#f472b6] uppercase font-bold flex items-center gap-1 mb-1">
                     <Search className="w-3.5 h-3.5" /> 포착한 로그 단서 (Log Clue)
                   </span>
                   <p className="text-xs font-mono text-[#f472b6] leading-relaxed">
@@ -153,7 +153,7 @@ export const RootCauseSection: React.FC = () => {
 
                 {/* Root Cause */}
                 <div className="p-3.5 rounded-xl bg-[#111113] border border-purple-500/30">
-                  <span className="text-[10px] font-mono text-purple-400 uppercase font-bold flex items-center gap-1 mb-1">
+                  <span className="text-xs font-mono text-purple-400 uppercase font-bold flex items-center gap-1 mb-1">
                     <Target className="w-3.5 h-3.5" /> 근본 원인 (Root Cause)
                   </span>
                   <p className="text-xs text-[#f4f4f5] leading-relaxed">
@@ -163,7 +163,7 @@ export const RootCauseSection: React.FC = () => {
 
                 {/* Solution */}
                 <div className="p-3.5 rounded-xl bg-[#111113] border border-emerald-500/30">
-                  <span className="text-[10px] font-mono text-emerald-400 uppercase font-bold flex items-center gap-1 mb-1">
+                  <span className="text-xs font-mono text-emerald-400 uppercase font-bold flex items-center gap-1 mb-1">
                     <ShieldCheck className="w-3.5 h-3.5" /> 근본 해결책 (Architectural Solution)
                   </span>
                   <p className="text-xs text-[#f4f4f5] leading-relaxed">
@@ -185,20 +185,20 @@ export const RootCauseSection: React.FC = () => {
                     <div className="flex items-center gap-1 bg-[#111113] p-1 rounded-lg border border-white/10">
                       <button
                         onClick={() => setActiveCodeTab('after')}
-                        className={`px-2.5 py-1 rounded text-[11px] font-mono font-bold transition-all ${
+                        className={`px-2.5 py-1 rounded text-xs font-mono font-bold transition-all ${
                           activeCodeTab === 'after'
                             ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                            : 'text-[#a8a8b3] hover:text-white'
+                            : 'text-[#c6c6ce] hover:text-white'
                         }`}
                       >
                         [AFTER] 근본 해결 코드
                       </button>
                       <button
                         onClick={() => setActiveCodeTab('before')}
-                        className={`px-2.5 py-1 rounded text-[11px] font-mono font-bold transition-all ${
+                        className={`px-2.5 py-1 rounded text-xs font-mono font-bold transition-all ${
                           activeCodeTab === 'before'
                             ? 'bg-red-500/20 text-red-400 border border-red-500/40'
-                            : 'text-[#a8a8b3] hover:text-white'
+                            : 'text-[#c6c6ce] hover:text-white'
                         }`}
                       >
                         [BEFORE] 원인 코드

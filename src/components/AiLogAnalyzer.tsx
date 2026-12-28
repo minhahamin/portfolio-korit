@@ -68,7 +68,7 @@ export const AiLogAnalyzer: React.FC = () => {
             <Cpu className="w-8 h-8 text-[#f472b6]" />
             <span>AI 실시간 로그 추적기</span>
           </h2>
-          <p className="text-base text-[#a8a8b3]">
+          <p className="text-base text-[#c6c6ce]">
             수많은 스택 트레이스 속에서 오직 <span className="text-[#f472b6] font-semibold">1줄의 결정적 단서</span>를 찾아내 근본 원인과 UX 수호책을 도출합니다.
           </p>
         </motion.div>
@@ -86,7 +86,7 @@ export const AiLogAnalyzer: React.FC = () => {
             <div>
               {/* Presets Header */}
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono text-[#a8a8b3] uppercase flex items-center gap-1.5">
+                <span className="text-xs font-mono text-[#c6c6ce] uppercase flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5 text-[#f472b6]" />
                   실제 장애 로그 Preset 선택
                 </span>
@@ -101,7 +101,7 @@ export const AiLogAnalyzer: React.FC = () => {
                     className="w-full text-left p-3 rounded-xl bg-[#1c1c21]/70 hover:bg-[#1c1c21] border border-white/10 hover:border-[#f472b6]/40 text-xs text-[#f4f4f5] transition-all duration-200 flex items-center justify-between group"
                   >
                     <span className="font-mono truncate">{preset.name}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#8c8c97] group-hover:text-[#f472b6] group-hover:translate-x-1 transition-all shrink-0 ml-2" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#ababb5] group-hover:text-[#f472b6] group-hover:translate-x-1 transition-all shrink-0 ml-2" />
                   </button>
                 ))}
               </div>
@@ -115,7 +115,7 @@ export const AiLogAnalyzer: React.FC = () => {
                   </div>
                   <button
                     onClick={() => setLogText('')}
-                    className="text-[11px] font-mono text-[#a8a8b3] hover:text-white transition-colors"
+                    className="text-xs font-mono text-[#c6c6ce] hover:text-white transition-colors"
                   >
                     Clear
                   </button>
@@ -130,7 +130,7 @@ export const AiLogAnalyzer: React.FC = () => {
                 />
 
                 <div className="mt-4 flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-[#8c8c97]">
+                  <span className="text-xs font-mono text-[#ababb5]">
                     Line count: {logText.split('\n').length} | Char: {logText.length}
                   </span>
 
@@ -175,7 +175,7 @@ export const AiLogAnalyzer: React.FC = () => {
                   </span>
                 </div>
                 {result && (
-                  <span className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase border ${
+                  <span className={`px-2.5 py-0.5 rounded text-xs font-mono font-bold uppercase border ${
                     result.severity === 'CRITICAL' ? 'bg-red-950 text-red-400 border-red-500/50' :
                     result.severity === 'HIGH' ? 'bg-amber-950 text-amber-400 border-amber-500/50' :
                     'bg-blue-950 text-blue-400 border-blue-500/50'
@@ -189,12 +189,12 @@ export const AiLogAnalyzer: React.FC = () => {
               {!result && !loading && (
                 <div className="flex-1 min-h-[340px] flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-white/10 rounded-xl">
                   <div className="w-16 h-16 rounded-2xl bg-[#111113] border border-[#f472b6]/20 flex items-center justify-center mb-4">
-                    <Cpu className="w-8 h-8 text-[#8c8c97]" />
+                    <Cpu className="w-8 h-8 text-[#ababb5]" />
                   </div>
                   <h3 className="text-base font-bold text-white mb-2">
                     로그 분석 대기 중
                   </h3>
-                  <p className="text-xs text-[#a8a8b3] max-w-sm leading-relaxed">
+                  <p className="text-xs text-[#c6c6ce] max-w-sm leading-relaxed">
                     왼쪽 패널의 로그 Preset을 선택하거나 직접 로그를 입력하고 [로그 근본 원인 추적 실행] 버튼을 눌러주세요.
                   </p>
                 </div>
@@ -212,7 +212,7 @@ export const AiLogAnalyzer: React.FC = () => {
                   <h3 className="text-base font-mono font-bold text-[#f472b6] mb-2">
                     ANALYTICS IN PROGRESS...
                   </h3>
-                  <p className="text-xs text-[#a8a8b3] font-mono animate-pulse">
+                  <p className="text-xs text-[#c6c6ce] font-mono animate-pulse">
                     로그 스택 트레이스 상의 Async Storage 및 스레드 격차 분석 중...
                   </p>
                 </div>
@@ -224,7 +224,7 @@ export const AiLogAnalyzer: React.FC = () => {
                   
                   {/* Issue Title */}
                   <div className="p-3.5 rounded-xl bg-[#111113] border border-[#f472b6]/30">
-                    <span className="text-[10px] font-mono text-[#a8a8b3] uppercase block mb-1">감지된 핵심 이슈</span>
+                    <span className="text-xs font-mono text-[#c6c6ce] uppercase block mb-1">감지된 핵심 이슈</span>
                     <h4 className="text-sm font-bold text-white flex items-center gap-2">
                       <ShieldAlert className="w-4 h-4 text-[#f472b6] shrink-0" />
                       {result.detectedIssue}
@@ -233,7 +233,7 @@ export const AiLogAnalyzer: React.FC = () => {
 
                   {/* Hidden Clue */}
                   <div className="p-3.5 rounded-xl bg-[#111113]/80 border border-amber-500/30">
-                    <span className="text-[10px] font-mono text-amber-400 uppercase font-bold flex items-center gap-1 mb-1">
+                    <span className="text-xs font-mono text-amber-400 uppercase font-bold flex items-center gap-1 mb-1">
                       <Sparkles className="w-3 h-3" /> 결정적 숨겨진 단서 (Hidden Clue)
                     </span>
                     <p className="text-xs font-mono text-amber-200 leading-relaxed">
@@ -243,7 +243,7 @@ export const AiLogAnalyzer: React.FC = () => {
 
                   {/* Root Cause Analysis */}
                   <div>
-                    <span className="text-[10px] font-mono text-[#a8a8b3] uppercase block mb-1">근본 원인 분석 (Root Cause)</span>
+                    <span className="text-xs font-mono text-[#c6c6ce] uppercase block mb-1">근본 원인 분석 (Root Cause)</span>
                     <p className="text-xs text-[#f4f4f5] leading-relaxed bg-[#111113]/50 p-3 rounded-lg border border-white/5">
                       {result.rootCauseAnalysis}
                     </p>
@@ -252,10 +252,10 @@ export const AiLogAnalyzer: React.FC = () => {
                   {/* Suggested Fix Code */}
                   {result.suggestedFixCode && (
                     <div>
-                      <span className="text-[10px] font-mono text-[#f472b6] uppercase flex items-center gap-1 mb-1">
+                      <span className="text-xs font-mono text-[#f472b6] uppercase flex items-center gap-1 mb-1">
                         <Code2 className="w-3 h-3" /> 추천 가드 코드 (Guard Code)
                       </span>
-                      <pre className="p-3 rounded-xl bg-[#111113] border border-[#f472b6]/20 text-[#f472b6] font-mono text-[11px] overflow-x-auto leading-normal">
+                      <pre className="p-3 rounded-xl bg-[#111113] border border-[#f472b6]/20 text-[#f472b6] font-mono text-xs overflow-x-auto leading-normal">
                         <code>{result.suggestedFixCode}</code>
                       </pre>
                     </div>
@@ -264,15 +264,15 @@ export const AiLogAnalyzer: React.FC = () => {
                   {/* UX Protection Strategy & Preventative Metrics */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                     <div className="p-3 rounded-xl bg-[#111113] border border-emerald-500/30">
-                      <span className="text-[10px] font-mono text-emerald-400 uppercase font-bold block mb-1">사용자 UX 수호 전략</span>
-                      <p className="text-[11px] text-[#a8a8b3] leading-relaxed">
+                      <span className="text-xs font-mono text-emerald-400 uppercase font-bold block mb-1">사용자 UX 수호 전략</span>
+                      <p className="text-xs text-[#c6c6ce] leading-relaxed">
                         {result.uxProtectionStrategy}
                       </p>
                     </div>
 
                     <div className="p-3 rounded-xl bg-[#111113] border border-blue-500/30">
-                      <span className="text-[10px] font-mono text-blue-400 uppercase font-bold block mb-1">예방 모니터링 메트릭</span>
-                      <p className="text-[11px] text-[#a8a8b3] leading-relaxed font-mono">
+                      <span className="text-xs font-mono text-blue-400 uppercase font-bold block mb-1">예방 모니터링 메트릭</span>
+                      <p className="text-xs text-[#c6c6ce] leading-relaxed font-mono">
                         {result.preventativeMetrics}
                       </p>
                     </div>
