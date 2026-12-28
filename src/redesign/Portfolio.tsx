@@ -330,7 +330,7 @@ export const Portfolio: React.FC = () => {
                 </a>
               </div>
             </div>
-            <img src={profileImg} alt="홍민하 프로필 사진" className="h-28 w-28 sm:h-48 sm:w-48 shrink-0 rounded-full object-cover object-top ring-4 ring-pink-200" />
+            <img src={profileImg} alt="홍민하 프로필 사진" className="aspect-[3/4] w-32 sm:w-52 shrink-0 rounded-2xl object-cover object-top ring-4 ring-pink-200" />
           </Reveal>
 
           <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 md:grid-cols-4">
