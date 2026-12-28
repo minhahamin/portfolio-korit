@@ -9,6 +9,7 @@ import {
 } from '../data/portfolioData';
 import { ContactFormData, PortfolioProject } from '../types';
 import profileImg from '../assets/images/profile.jpg';
+import { CountUp, Reveal, ScrollProgress } from './motion';
 
 const EMAIL = 'hlkm1667haha@gmail.com';
 const GITHUB = 'https://github.com/minhahamin';
@@ -35,9 +36,22 @@ const METRICS = [
 
 const NAV = [
   ['프로젝트', '#projects'],
+  ['AI 활용', '#ai-workflow'],
   ['문제 해결', '#cases'],
   ['경력', '#career'],
   ['기술', '#skills'],
+];
+
+const AI_STEPS = [
+  { title: '요구사항 정리', text: '만들 기능과 지켜야 할 규칙(권한, 동시성, 금액 계산)을 먼저 정리해 작업을 지시합니다.' },
+  { title: 'Claude Code로 구현', text: '화면과 API 구현, 반복 작업을 맡겨 작은 단위로 만들고 바로 실행해 봅니다.' },
+  { title: '결과 검증', text: '테스트, 평가 데이터, 실제 화면으로 확인하고 어긋난 부분은 다시 고칩니다.' },
+];
+
+const AI_CHECKS = [
+  { project: '써봄', text: '100명이 10자리에 동시 신청해도 10명만 선정되는지 테스트' },
+  { project: 'Mallo Shopping', text: '검색어 50개로 문장 해석 정확도를 채점 (가격 88%, 카테고리 90%)' },
+  { project: 'MediRail', text: 'pytest 337개와 E2E 39개를 CI에서 통과' },
 ];
 
 const Section: React.FC<{ id: string; title: string; lead?: string; tinted?: boolean; children: React.ReactNode }> = ({
@@ -49,8 +63,10 @@ const Section: React.FC<{ id: string; title: string; lead?: string; tinted?: boo
 }) => (
   <section id={id} className={`scroll-mt-16 py-16 sm:py-24 ${tinted ? 'bg-zinc-50' : 'bg-white'}`}>
     <div className="max-w-5xl mx-auto px-5">
-      <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900">{title}</h2>
-      {lead && <p className="mt-2 text-base text-zinc-600">{lead}</p>}
+      <Reveal>
+        <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900">{title}</h2>
+        {lead && <p className="mt-2 text-base text-zinc-600">{lead}</p>}
+      </Reveal>
       <div className="mt-10">{children}</div>
     </div>
   </section>
@@ -161,8 +177,9 @@ const OtherProjects: React.FC<{ onOpen: (p: PortfolioProject) => void }> = ({ on
         그 밖의 프로젝트 <span className="text-zinc-500">{others.length}</span>
       </h3>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {others.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).map((project) => (
-          <button key={project.id} onClick={() => onOpen(project)} className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white text-left hover:border-pink-400">
+        {others.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).map((project, i) => (
+          <Reveal key={project.id} delay={(i % 3) * 0.1} className="grid">
+          <button onClick={() => onOpen(project)} className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white text-left hover:border-pink-400">
             {project.screenshots?.[0] && (
               <img
                 src={project.screenshots[0].url}
@@ -177,6 +194,7 @@ const OtherProjects: React.FC<{ onOpen: (p: PortfolioProject) => void }> = ({ on
               <span className="mt-2 line-clamp-3 block text-sm leading-relaxed text-zinc-600">{project.subtitle}</span>
             </span>
           </button>
+          </Reveal>
         ))}
       </div>
       {pageCount > 1 && (
@@ -270,6 +288,7 @@ export const Portfolio: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white text-zinc-900 break-keep">
+      <ScrollProgress />
       <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/90 backdrop-blur">
         <div className="max-w-5xl mx-auto flex h-16 items-center justify-between px-5">
           <a href="#" className="text-lg font-bold">
@@ -290,7 +309,7 @@ export const Portfolio: React.FC = () => {
 
       <main>
         <section className="max-w-5xl mx-auto px-5 pt-14 pb-16 sm:pt-24">
-          <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between">
+          <Reveal className="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-base font-semibold text-pink-700">풀스택 개발자 · AI 에이전트</p>
               <h1 className="mt-3 text-3xl sm:text-5xl font-bold leading-tight tracking-tight">
@@ -312,13 +331,13 @@ export const Portfolio: React.FC = () => {
               </div>
             </div>
             <img src={profileImg} alt="홍민하 프로필 사진" className="h-28 w-28 sm:h-48 sm:w-48 shrink-0 rounded-full object-cover object-top ring-4 ring-pink-200" />
-          </div>
+          </Reveal>
 
           <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 md:grid-cols-4">
             {METRICS.map((m) => (
               <div key={m.label} className="flex flex-col bg-white p-5">
                 <dt className="order-2 mt-1 text-sm font-semibold text-zinc-700">{m.label}</dt>
-                <dd className="order-1 text-3xl sm:text-4xl font-bold text-pink-600">{m.value}</dd>
+                <dd className="order-1 text-3xl sm:text-4xl font-bold text-pink-600"><CountUp value={m.value} /></dd>
                 {m.detail && <dd className="order-3 text-sm text-zinc-500">{m.detail}</dd>}
               </div>
             ))}
@@ -328,7 +347,8 @@ export const Portfolio: React.FC = () => {
         <Section id="projects" title="대표 프로젝트" lead="실무 2건과 AI 에이전트 1건입니다." tinted>
           <div className="space-y-6">
             {featured.map((project) => (
-              <article key={project.id} className="grid overflow-hidden rounded-2xl border border-zinc-200 bg-white md:grid-cols-2">
+              <Reveal key={project.id}>
+              <article className="grid overflow-hidden rounded-2xl border border-zinc-200 bg-white md:grid-cols-2">
                 {project.screenshots?.[0] && (
                   <button onClick={() => setOpen(project)} aria-label={`${shortName(project.title)} 화면 보기`} className="bg-zinc-100">
                     <img src={project.screenshots[0].url} alt={project.screenshots[0].title} className="h-48 md:h-full w-full object-cover object-left-top" />
@@ -347,14 +367,40 @@ export const Portfolio: React.FC = () => {
                   </button>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
 
           <OtherProjects onOpen={setOpen} />
         </Section>
 
+        <Section id="ai-workflow" title="AI와 일하는 방식" lead="개인 프로젝트 대부분을 Claude Code로 개발했습니다. 빠르게 만들고, 맞는지는 직접 확인합니다.">
+          <ol className="grid gap-4 md:grid-cols-3">
+            {AI_STEPS.map((step, i) => (
+              <li key={step.title} className="grid">
+                <Reveal delay={i * 0.1} className="rounded-2xl border border-zinc-200 p-6">
+                  <span className="text-sm font-bold text-pink-600">0{i + 1}</span>
+                  <h3 className="mt-2 text-lg font-bold">{step.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-zinc-600">{step.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+          <Reveal className="mt-6 rounded-2xl bg-pink-50 p-6">
+            <h3 className="text-base font-bold text-pink-900">이렇게 검증했습니다</h3>
+            <dl className="mt-3 space-y-2 text-[15px] leading-relaxed">
+              {AI_CHECKS.map((check) => (
+                <div key={check.project} className="sm:flex sm:gap-4">
+                  <dt className="shrink-0 font-bold sm:w-36">{check.project}</dt>
+                  <dd className="text-zinc-700">{check.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </Section>
+
         <Section id="cases" title="문제를 이렇게 해결했습니다" lead="실무에서 겪은 문제의 원인과 조치입니다.">
-          <div className="divide-y divide-zinc-200 border-y border-zinc-200">
+          <Reveal className="divide-y divide-zinc-200 border-y border-zinc-200">
             {INCIDENT_POST_MORTEMS.map((item) => (
               <details key={item.id} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
@@ -378,13 +424,14 @@ export const Portfolio: React.FC = () => {
                 </dl>
               </details>
             ))}
-          </div>
+          </Reveal>
         </Section>
 
         <Section id="career" title="경력과 교육" tinted>
           <ol className="space-y-8 border-l-2 border-pink-200 pl-6">
             {CAREER_HISTORY.map((job) => (
               <li key={job.id}>
+              <Reveal>
                 <p className="text-sm font-semibold text-pink-700">
                   {[job.role, job.period].filter(Boolean).join(' · ')}
                 </p>
@@ -395,15 +442,18 @@ export const Portfolio: React.FC = () => {
                     <li key={duty}>{duty}</li>
                   ))}
                 </ul>
+              </Reveal>
               </li>
             ))}
             {EDUCATION_HISTORY.map((edu) => (
               <li key={edu.id}>
+              <Reveal>
                 <p className="text-sm font-semibold text-zinc-500">
                   교육 · {edu.period} · {edu.status}
                 </p>
                 <h3 className="mt-1 text-lg font-bold">{edu.course}</h3>
                 <p className="text-[15px] text-zinc-600">{edu.institution}</p>
+              </Reveal>
               </li>
             ))}
           </ol>
@@ -412,10 +462,10 @@ export const Portfolio: React.FC = () => {
         <Section id="skills" title="기술 스택">
           <div className="space-y-6">
             {SKILL_CATEGORIES.map((category) => (
-              <div key={category.category} className="grid gap-2 md:grid-cols-[14rem_1fr]">
+              <Reveal key={category.category} className="grid gap-2 md:grid-cols-[20rem_1fr] md:items-center">
                 <h3 className="text-base font-bold">{category.category}</h3>
                 <Chips items={category.skills.map((s) => s.name)} />
-              </div>
+              </Reveal>
             ))}
           </div>
         </Section>
